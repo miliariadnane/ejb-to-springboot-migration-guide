@@ -1,0 +1,17 @@
+# Maven
+target/
+*.versionsBackup
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+
+# Plan files (user-specific)
+.cursor/

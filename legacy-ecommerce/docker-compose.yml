@@ -1,0 +1,57 @@
+services:
+  oracle-db:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: legacy-oracle-db
+    environment:
+      - ORACLE_PASSWORD=Oracle123
+      - APP_USER=ecommerce
+      - APP_USER_PASSWORD=ecommerce123
+    ports:
+      - "1521:1521"
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      # Schema will be created manually or via init script
+    networks:
+      - legacy-network
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 20s
+      timeout: 10s
+      retries: 10
+      start_period: 40s
+
+  # WildFly application server
+  wildfly-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: legacy-wildfly
+    depends_on:
+      oracle-db:
+        condition: service_healthy
+    environment:
+      - DB_HOST=oracle-db
+      - DB_PORT=1521
+      - DB_NAME=XEPDB1
+      - DB_USER=ecommerce
+      - DB_PASSWORD=ecommerce123
+      - JAVA_OPTS=-Xms512m -Xmx1024m -XX:MetaspaceSize=256m -Djava.net.preferIPv4Stack=true
+    ports:
+      - "8080:8080"   # Application HTTP
+      - "9990:9990"   # Management console
+    networks:
+      - legacy-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 180s
+    restart: on-failure:3
+
+networks:
+  legacy-network:
+    driver: bridge
+
+volumes:
+  oracle-data:

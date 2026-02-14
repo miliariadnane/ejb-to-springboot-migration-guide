@@ -1,0 +1,57 @@
+services:
+  oracle-db:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: modern-oracle-db
+    environment:
+      - ORACLE_PASSWORD=Oracle123
+      - APP_USER=ecommerce
+      - APP_USER_PASSWORD=ecommerce123
+    ports:
+      - "1522:1521"
+    volumes:
+      - oracle-modern-data:/opt/oracle/oradata
+      - ./src/main/resources/schema.sql:/container-entrypoint-initdb.d/01-schema.sql
+    networks:
+      - modern-network
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 20s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+  ecommerce-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: modern-ecommerce-app
+    depends_on:
+      oracle-db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod,docker
+      DDL_AUTO: update
+      DB_HOST: oracle-db
+      DB_PORT: "1521"
+      DB_NAME: XEPDB1
+      DB_USER: ecommerce
+      DB_PASSWORD: ecommerce123
+      JAVA_OPTS: "-Xmx512m -Xms256m"
+    ports:
+      - "8081:8080"
+    networks:
+      - modern-network
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    restart: unless-stopped
+
+networks:
+  modern-network:
+    driver: bridge
+
+volumes:
+  oracle-modern-data:

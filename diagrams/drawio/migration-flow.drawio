@@ -1,0 +1,259 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36" version="29.3.8">
+  <diagram name="Migration Flow" id="migration-flow">
+    <mxGraphModel dx="2351" dy="493" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0" adaptiveColors="none">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="BsDKEokd2ZgzAar5NBqQ-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=2;fontFamily=Tahoma;" value="" vertex="1">
+          <mxGeometry height="790" width="1677" x="-50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontColor=#1a1a2e;fontFamily=Tahoma;" value="&lt;font style=&quot;font-size: 22px;&quot;&gt;🔄 EJB / WildFly (Java EE)  →  Spring Boot (Jakarta EE)  —  Migration Roadmap&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="1200" x="200" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="legacy-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;strokeWidth=2;dashed=1;shadow=1;fontFamily=Tahoma;" value="" vertex="1">
+          <mxGeometry height="370" width="340" x="-10" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="legacy-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontFamily=Tahoma;" value="&lt;font style=&quot;font-size: 15px;&quot; color=&quot;#E65100&quot;&gt;🏚️&amp;nbsp; LEGACY STACK&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="220" x="50" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="legacy-wildfly" parent="1" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;image=https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;labelBorderColor=none;spacingTop=2;fontSize=11;whiteSpace=wrap;html=1;fontFamily=Tahoma;" value="&lt;b&gt;WildFly 26.1&lt;/b&gt;&lt;br&gt;Application Server" vertex="1">
+          <mxGeometry height="48" width="48" x="15" y="112.5" as="geometry" />
+        </mxCell>
+        <mxCell id="legacy-ejb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;verticalAlign=middle;align=center;fontFamily=Tahoma;" value="&lt;b&gt;EJB 3.x&lt;/b&gt;&lt;br&gt;@Stateless @Stateful&lt;br&gt;@MessageDriven" vertex="1">
+          <mxGeometry height="55" width="120" x="85" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="legacy-java" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontFamily=Tahoma;" value="&lt;b&gt;Java 8&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="90" x="215" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="legacy-javaee" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;fontStyle=1;fontFamily=Tahoma;" value="&lt;b&gt;Java EE 7&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;javax.*&lt;/font&gt;" vertex="1">
+          <mxGeometry height="38" width="90" x="215" y="183" as="geometry" />
+        </mxCell>
+        <mxCell id="legacy-jpa" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontFamily=Tahoma;" value="&lt;b&gt;JPA / Hibernate 5.2&lt;/b&gt;&lt;br&gt;persistence.xml&lt;br&gt;DAO Pattern + JNDI" vertex="1">
+          <mxGeometry height="60" width="147.5" x="2.5" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="legacy-servlet" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontFamily=Tahoma;" value="&lt;b&gt;Servlets&lt;/b&gt;&lt;br&gt;Manual JSON&lt;br&gt;doGet / doPost" vertex="1">
+          <mxGeometry height="60" width="140" x="170" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="legacy-cmt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontFamily=Tahoma;" value="&lt;b&gt;CMT&lt;/b&gt;&lt;br&gt;Container-Managed&lt;br&gt;Transactions" vertex="1">
+          <mxGeometry height="60" width="147.5" x="2.5" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="legacy-xml" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontFamily=Tahoma;" value="&lt;b&gt;XML Config&lt;/b&gt;&lt;br&gt;ejb-jar.xml&lt;br&gt;web.xml&lt;br&gt;standalone.xml" vertex="1">
+          <mxGeometry height="62" width="140" x="170" y="298" as="geometry" />
+        </mxCell>
+        <mxCell id="legacy-oracle" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontFamily=Tahoma;" value="&lt;b&gt;Oracle 21c XE&lt;/b&gt;&lt;br&gt;JNDI Datasource" vertex="1">
+          <mxGeometry height="60" width="120" x="40" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="legacy-war" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;size=15;fontFamily=Tahoma;" value="&lt;b&gt;WAR&lt;/b&gt;&lt;br&gt;Deployment" vertex="1">
+          <mxGeometry height="50" width="100" x="180" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="modern-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;dashed=1;shadow=1;fontFamily=Tahoma;" value="" vertex="1">
+          <mxGeometry height="370" width="340" x="1251" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="modern-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontFamily=Tahoma;" value="&lt;font style=&quot;font-size: 15px;&quot; color=&quot;#2E7D32&quot;&gt;🏗️&amp;nbsp; MODERN STACK&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="220" x="1311" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="modern-boot" parent="1" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;image=https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg;rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;labelBorderColor=none;spacingTop=2;fontSize=11;whiteSpace=wrap;html=1;imageBorder=none;imageBackground=none;fontFamily=Tahoma;" value="&lt;b data--h-bstatus=&quot;0OBSERVED&quot;&gt;Spring Boot 3&lt;/b&gt;&lt;br data--h-bstatus=&quot;0OBSERVED&quot;&gt;Embedded Tomcat" vertex="1">
+          <mxGeometry height="50" width="50" x="1276" y="112.5" as="geometry" />
+        </mxCell>
+        <mxCell id="modern-service" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontFamily=Tahoma;" value="&lt;b&gt;Spring Services&lt;/b&gt;&lt;br&gt;@Service&lt;br&gt;@SessionScope&lt;br&gt;@JmsListener" vertex="1">
+          <mxGeometry height="60" width="120" x="1346" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="modern-java" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontFamily=Tahoma;" value="&lt;b&gt;Java 17&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="90" x="1479" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="modern-jakartaee" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#82B366;fontSize=10;fontStyle=1;fontFamily=Tahoma;" value="&lt;b&gt;Jakarta EE 9+&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;jakarta.*&lt;/font&gt;" vertex="1">
+          <mxGeometry height="38" width="90" x="1479" y="183" as="geometry" />
+        </mxCell>
+        <mxCell id="modern-jpa" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontFamily=Tahoma;" value="&lt;b&gt;Spring Data JPA&lt;/b&gt;&lt;br&gt;application.yml&lt;br&gt;Repositories + DI" vertex="1">
+          <mxGeometry height="60" width="134" x="1279" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="modern-rest" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontFamily=Tahoma;" value="&lt;b&gt;@RestController&lt;/b&gt;&lt;br&gt;Auto JSON&lt;br&gt;@GetMapping" vertex="1">
+          <mxGeometry height="60" width="130" x="1436" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="modern-tx" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontFamily=Tahoma;" value="&lt;b&gt;@Transactional&lt;/b&gt;&lt;br&gt;Spring-Managed&lt;br&gt;Transactions" vertex="1">
+          <mxGeometry height="65" width="140" x="1276" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="modern-yaml" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontFamily=Tahoma;" value="&lt;b&gt;YAML + Java Config&lt;/b&gt;&lt;br&gt;application.yml&lt;br&gt;@Configuration&lt;br&gt;Profiles" vertex="1">
+          <mxGeometry height="62" width="140" x="1431" y="308" as="geometry" />
+        </mxCell>
+        <mxCell id="modern-oracle" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontFamily=Tahoma;" value="&lt;b&gt;Oracle 21c XE&lt;/b&gt;&lt;br&gt;HikariCP Pool" vertex="1">
+          <mxGeometry height="60" width="120" x="1300" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="modern-jar" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;size=15;fontFamily=Tahoma;" value="&lt;b&gt;JAR&lt;/b&gt;&lt;br&gt;Standalone" vertex="1">
+          <mxGeometry height="50" width="100" x="1446" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="phases-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B0BEC5;strokeWidth=2;shadow=1;fontFamily=Tahoma;" value="" vertex="1">
+          <mxGeometry height="370" width="760" x="408.5" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="phases-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontFamily=Tahoma;" value="&lt;font style=&quot;font-size: 16px;&quot; color=&quot;#37474F&quot;&gt;⚙️&amp;nbsp; MIGRATION PHASES&lt;/font&gt;" vertex="1">
+          <mxGeometry height="28" width="280" x="662" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=12;fontColor=#1a1a2e;shadow=1;fontFamily=Tahoma;" value="&lt;b&gt;Phase 1&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;🛠️&amp;nbsp; Environment Setup&lt;/font&gt;" vertex="1">
+          <mxGeometry height="48" width="150" x="450" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="p1d" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1565C0;fontSize=10;align=left;spacingLeft=6;fontFamily=Tahoma;" value="Install Java 17&lt;br&gt;Maven 3.9.x&lt;br&gt;Spring Boot project&lt;br&gt;Oracle driver" vertex="1">
+          <mxGeometry height="72" width="150" x="450" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=12;fontColor=#1a1a2e;shadow=1;fontFamily=Tahoma;" value="&lt;b&gt;Phase 2&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;🗄️&amp;nbsp; Data Layer&lt;/font&gt;" vertex="1">
+          <mxGeometry height="48" width="150" x="625" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="p2d" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1565C0;fontSize=10;align=left;spacingLeft=6;fontFamily=Tahoma;" value="&lt;span data--h-bstatus=&quot;0OBSERVED&quot;&gt;javax.* → jakarta.*&lt;/span&gt;&lt;br data--h-bstatus=&quot;0OBSERVED&quot;&gt;JPA entities migration&lt;br data--h-bstatus=&quot;0OBSERVED&quot;&gt;DAO → Spring Data JPA&lt;br data--h-bstatus=&quot;0OBSERVED&quot;&gt;persistence.xml → YAML&lt;br data--h-bstatus=&quot;0OBSERVED&quot;&gt;HikariCP connection pool" vertex="1">
+          <mxGeometry height="82" width="150" x="625" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=12;fontColor=#1a1a2e;shadow=1;fontFamily=Tahoma;" value="&lt;b&gt;Phase 3&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;🧩&amp;nbsp; Business Logic&lt;/font&gt;" vertex="1">
+          <mxGeometry height="48" width="155" x="800" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="p3d" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1565C0;fontSize=10;align=left;spacingLeft=6;fontFamily=Tahoma;" value="@Stateless → @Service&lt;br data--h-bstatus=&quot;0OBSERVED&quot;&gt;@Stateful → @SessionScope&lt;br data--h-bstatus=&quot;0OBSERVED&quot;&gt;MDB → @JmsListener&lt;br data--h-bstatus=&quot;0OBSERVED&quot;&gt;@EJB → Constructor DI&lt;br data--h-bstatus=&quot;0OBSERVED&quot;&gt;CMT → @Transactional&lt;br data--h-bstatus=&quot;0OBSERVED&quot;&gt;&lt;span data--h-bstatus=&quot;0OBSERVED&quot;&gt;javax.ejb → Spring&lt;/span&gt;" vertex="1">
+          <mxGeometry height="82" width="155" x="800" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=12;fontColor=#1a1a2e;shadow=1;fontFamily=Tahoma;" value="&lt;b&gt;Phase 4&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;🌐&amp;nbsp; Presentation&lt;/font&gt;" vertex="1">
+          <mxGeometry height="48" width="155" x="980" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="p4d" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1565C0;fontSize=10;align=left;spacingLeft=6;fontFamily=Tahoma;" value="javax.servlet → jakarta&lt;br&gt;Servlets → @RestController&lt;br&gt;ObjectMapper → auto JSON&lt;br&gt;@PathVariable routing&lt;br&gt;@ControllerAdvice errors&lt;br&gt;@Valid bean validation" vertex="1">
+          <mxGeometry height="82" width="155" x="980" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=12;fontColor=#1a1a2e;shadow=1;fontFamily=Tahoma;" value="&lt;b data--h-bstatus=&quot;0OBSERVED&quot;&gt;Phase 5&lt;/b&gt;&lt;br data--h-bstatus=&quot;0OBSERVED&quot;&gt;&lt;font style=&quot;font-size: 10px;&quot; data--h-bstatus=&quot;0OBSERVED&quot;&gt;📋&amp;nbsp; Configuration&lt;/font&gt;" vertex="1">
+          <mxGeometry height="48" width="155" x="531" y="302" as="geometry" />
+        </mxCell>
+        <mxCell id="p5d" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1565C0;fontSize=10;align=left;spacingLeft=6;fontFamily=Tahoma;" value="XML → YAML + Java config&lt;br&gt;Spring profiles (dev/prod)&lt;br&gt;Env variable injection&lt;br&gt;JMS Artemis config&lt;br&gt;Auto-configuration" vertex="1">
+          <mxGeometry height="72" width="155" x="531" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="p6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=12;fontColor=#1a1a2e;shadow=1;fontFamily=Tahoma;" value="&lt;b&gt;Phase 6&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;🧪&amp;nbsp; Testing&lt;/font&gt;" vertex="1">
+          <mxGeometry height="48" width="155" x="721" y="302" as="geometry" />
+        </mxCell>
+        <mxCell id="p6d" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1565C0;fontSize=10;align=left;spacingLeft=6;fontFamily=Tahoma;" value="JUnit 5 + Mockito&lt;br&gt;@SpringBootTest&lt;br&gt;@DataJpaTest repos&lt;br&gt;MockMvc API tests&lt;br&gt;Testcontainers" vertex="1">
+          <mxGeometry height="72" width="155" x="721" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="p7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=12;fontColor=#1a1a2e;shadow=1;fontFamily=Tahoma;" value="&lt;b&gt;Phase 7&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;🚀&amp;nbsp; Deployment&lt;/font&gt;" vertex="1">
+          <mxGeometry height="48" width="155" x="911" y="302" as="geometry" />
+        </mxCell>
+        <mxCell id="p7d" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1565C0;fontSize=10;align=left;spacingLeft=6;fontFamily=Tahoma;" value="Docker multi-stage build&lt;br&gt;docker-compose setup&lt;br&gt;Health checks (Actuator)&lt;br&gt;Env config&lt;br&gt;Standalone JAR" vertex="1">
+          <mxGeometry height="72" width="155" x="911" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-legacy" edge="1" parent="1" source="legacy-box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E65100;strokeWidth=3;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontFamily=Tahoma;" target="phases-box">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="285" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-legacy-label" connectable="0" parent="arrow-legacy" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Tahoma;" value="&lt;font color=&quot;#E65100&quot; style=&quot;font-size: 11px;&quot;&gt;&lt;b&gt;Analyze &amp;amp;&lt;br&gt;Migrate&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1" y="-1" as="geometry">
+            <mxPoint y="22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-modern" edge="1" parent="1" source="phases-box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E7D32;strokeWidth=3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Tahoma;" target="modern-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-modern-label" connectable="0" parent="arrow-modern" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Tahoma;" value="&lt;font color=&quot;#2E7D32&quot; style=&quot;font-size: 11px;&quot;&gt;&lt;b&gt;Deliver&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1" y="-1" as="geometry">
+            <mxPoint x="-2" y="16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="map-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B0BEC5;strokeWidth=2;shadow=1;fontFamily=Tahoma;" value="" vertex="1">
+          <mxGeometry height="270" width="1600" x="-10" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="map-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontFamily=Tahoma;" value="&lt;font style=&quot;font-size: 15px;&quot; color=&quot;#37474F&quot; data--h-bstatus=&quot;0OBSERVED&quot;&gt;🔀&amp;nbsp; &amp;nbsp;Key Technology Mappings&lt;/font&gt;" vertex="1">
+          <mxGeometry height="28" width="380" x="659" y="508" as="geometry" />
+        </mxCell>
+        <mxCell id="m1-old" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;@Stateless&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="120" x="119" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="m1-arr" edge="1" parent="1" source="m1-old" style="rounded=1;html=1;strokeColor=#546E7A;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Tahoma;" target="m1-new">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m1-new" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;@Service&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="120" x="269" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="m2-old" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;@Stateful&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="120" x="429" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="m2-arr" edge="1" parent="1" source="m2-old" style="rounded=1;html=1;strokeColor=#546E7A;strokeWidth=2;fontFamily=Tahoma;" target="m2-new">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m2-new" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;@SessionScope&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="130" x="579" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="m3-old" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;@MessageDriven&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="140" x="749" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="m3-arr" edge="1" parent="1" source="m3-old" style="rounded=1;html=1;strokeColor=#546E7A;strokeWidth=2;fontFamily=Tahoma;" target="m3-new">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m3-new" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;@JmsListener&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="130" x="919" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="m4-old" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;@EJB&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="100" x="1089" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="m4-arr" edge="1" parent="1" source="m4-old" style="rounded=1;html=1;strokeColor=#546E7A;strokeWidth=2;fontFamily=Tahoma;" target="m4-new">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m4-new" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;Constructor DI&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="130" x="1219" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="m5-old" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;DAO Pattern&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="100" x="1379" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="m5-arr" edge="1" parent="1" source="m5-old" style="rounded=1;html=1;strokeColor=#546E7A;strokeWidth=2;fontFamily=Tahoma;" target="m5-new">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m5-new" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;JpaRepository&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="100" x="1379" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="m6-old" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;Servlet&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="120" x="119" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="m6-arr" edge="1" parent="1" source="m6-old" style="rounded=1;html=1;strokeColor=#546E7A;strokeWidth=2;fontFamily=Tahoma;" target="m6-new">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m6-new" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;@RestController&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="120" x="269" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="m7-old" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;CMT&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="120" x="429" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="m7-arr" edge="1" parent="1" source="m7-old" style="rounded=1;html=1;strokeColor=#546E7A;strokeWidth=2;fontFamily=Tahoma;" target="m7-new">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m7-new" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;@Transactional&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="130" x="579" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="m8-old" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;persistence.xml&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="140" x="749" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="m8-arr" edge="1" parent="1" source="m8-old" style="rounded=1;html=1;strokeColor=#546E7A;strokeWidth=2;fontFamily=Tahoma;" target="m8-new">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m8-new" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;application.yml&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="130" x="919" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="m9-old" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;WAR + App Server&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="100" x="1089" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="m9-arr" edge="1" parent="1" source="m9-old" style="rounded=1;html=1;strokeColor=#546E7A;strokeWidth=2;fontFamily=Tahoma;" target="m9-new">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m9-new" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontFamily=Tahoma;" value="&lt;b&gt;JAR Standalone&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="130" x="1219" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="m10-old" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=light-dark(#D6B656,#6D5100);fontSize=12;fontStyle=1;fontFamily=Tahoma;" value="&lt;b&gt;javax.*&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;(Java EE)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="140" x="459" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="m10-arr" edge="1" parent="1" source="m10-old" style="rounded=1;html=1;strokeColor=#546E7A;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Tahoma;" target="m10-new">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m10-new" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#82B366;fontSize=12;fontStyle=1;fontFamily=Tahoma;" value="&lt;b&gt;jakarta.*&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;(Jakarta EE 9+)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="140" x="641" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="m10-note" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;fontColor=#546E7A;fontFamily=Tahoma;" value="&lt;i data--h-bstatus=&quot;0OBSERVED&quot;&gt;&lt;b data--h-bstatus=&quot;0OBSERVED&quot;&gt;&lt;font style=&quot;font-size: 14px;&quot; data--h-bstatus=&quot;0OBSERVED&quot;&gt;All javax.persistence, javax.ejb, javax.servlet, javax.inject → jakarta.*&lt;/font&gt;&lt;/b&gt;&lt;/i&gt;" vertex="1">
+          <mxGeometry height="25" width="420" x="805" y="668" as="geometry" />
+        </mxCell>
+        <mxCell id="m-legend1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=0;fontFamily=Tahoma;" value="&lt;font style=&quot;font-size: 14px;&quot; data--h-bstatus=&quot;0OBSERVED&quot;&gt;&lt;font color=&quot;#d6b656&quot; data--h-bstatus=&quot;0OBSERVED&quot;&gt;■&lt;/font&gt; Legacy (EJB/WildFly)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="25" width="160" x="119" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="m-legend2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=0;fontFamily=Tahoma;" value="&lt;font style=&quot;font-size: 14px;&quot; data--h-bstatus=&quot;0OBSERVED&quot;&gt;&lt;font color=&quot;#82b366&quot; data--h-bstatus=&quot;0OBSERVED&quot;&gt;■&lt;/font&gt; Modern (Spring Boot)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="25" width="160" x="290" y="720" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ejb-jar xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+         http://xmlns.jcp.org/xml/ns/javaee/ejb-jar_3_2.xsd"
+         version="3.2">
+    
+    <display-name>E-commerce Legacy Application</display-name>
+    <description>EJB3 configuration for e-commerce application</description>
+    
+    <enterprise-beans>
+        <!-- Stateless Session Beans -->
+        <session>
+            <ejb-name>CustomerService</ejb-name>
+            <ejb-class>com.ecommerce.ejb.CustomerService</ejb-class>
+            <session-type>Stateless</session-type>
+            <transaction-type>Container</transaction-type>
+        </session>
+        
+        <session>
+            <ejb-name>ProductService</ejb-name>
+            <ejb-class>com.ecommerce.ejb.ProductService</ejb-class>
+            <session-type>Stateless</session-type>
+            <transaction-type>Container</transaction-type>
+        </session>
+        
+        <session>
+            <ejb-name>PaymentService</ejb-name>
+            <ejb-class>com.ecommerce.ejb.PaymentService</ejb-class>
+            <session-type>Stateless</session-type>
+            <transaction-type>Container</transaction-type>
+        </session>
+        
+        <!-- Stateful Session Bean -->
+        <session>
+            <ejb-name>OrderService</ejb-name>
+            <ejb-class>com.ecommerce.ejb.OrderService</ejb-class>
+            <session-type>Stateful</session-type>
+            <transaction-type>Container</transaction-type>
+            <!-- Stateful timeout (30 minutes) -->
+            <stateful-timeout>
+                <timeout>30</timeout>
+                <unit>Minutes</unit>
+            </stateful-timeout>
+        </session>
+        
+        <!-- Message-Driven Bean -->
+        <message-driven>
+            <ejb-name>NotificationService</ejb-name>
+            <ejb-class>com.ecommerce.ejb.NotificationService</ejb-class>
+            <messaging-type>javax.jms.MessageListener</messaging-type>
+            <transaction-type>Container</transaction-type>
+        </message-driven>
+    </enterprise-beans>
+    
+    <!-- Container-managed transaction settings -->
+    <assembly-descriptor>
+        <container-transaction>
+            <method>
+                <ejb-name>*</ejb-name>
+                <method-name>*</method-name>
+            </method>
+            <trans-attribute>Required</trans-attribute>
+        </container-transaction>
+    </assembly-descriptor>
+</ejb-jar>
